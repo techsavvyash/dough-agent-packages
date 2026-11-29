@@ -71,6 +71,6 @@ clanker-agent pull pr-reviewer-codex --registry https://api.try-dough.com/regist
 
 - Runtime: **codex** (OpenAI Codex CLI, ChatGPT-login OAuth; the broker injects
   the real bearer at egress — the VM never sees your OpenAI token)
-- Model: **gpt-5.6-luna** (explicitly pinned; there is no model fallback)
+- Model: **gpt-5.5** (explicitly pinned; there is no model fallback). gpt-5.6-luna runs in codex code mode, whose local tool host fails to start inside dough VMs on the worker's codex 0.142.5.
 - Workspace: **pr-head** (`needsWorkspace=true`) — the PR head checked out for
   investigation.
