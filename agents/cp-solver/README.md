@@ -7,7 +7,7 @@ default, Python 3 when the task calls for it).
 
 | | |
 |---|---|
-| **Runtime** | `codex` (OpenAI Codex, ChatGPT login) — model `gpt-5.5` |
+| **Runtime** | `codex` (OpenAI Codex, ChatGPT login) — model `gpt-6.1-sol` |
 | **Role** | `chat` (no repository; the reply is the whole artifact) |
 | **Modalities** | `text`, `image` |
 | **Workspace** | none |

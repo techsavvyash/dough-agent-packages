@@ -53,7 +53,7 @@ clanker-agent pull coder-codex --registry https://api.try-dough.com/registry
 
 - Runtime: **codex** (OpenAI Codex CLI, ChatGPT-login OAuth; the broker injects
   the real bearer at egress — the VM never sees your OpenAI token)
-- Model: **gpt-5.5** (the only model chatgpt.com's Codex endpoint accepts for
+- Model: **gpt-6.1-sol** (the only model chatgpt.com's Codex endpoint accepts for
   ChatGPT-account-backed callers)
 - Workspace: **branch** (`needsWorkspace=true`) — a fresh head branch is created
   and pushed as a new PR.

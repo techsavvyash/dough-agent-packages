@@ -1,9 +1,9 @@
 {
   "id": "cp-solver",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Solves competitive-programming problems from text or a screenshot — derives an algorithm within the stated limits and returns correct, efficient, ready-to-submit code.",
   "runtime": "codex",
-  "model": "gpt-5.5",
+  "model": "gpt-6.1-sol",
   "needsWorkspace": false,
   "modalities": ["text", "image"],
   "keywords": [

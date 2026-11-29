@@ -1,9 +1,9 @@
 {
   "id": "default-codex",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "General-purpose chat assistant via OpenAI Codex (ChatGPT login). No repository access.",
   "runtime": "codex",
-  "model": "gpt-5.5",
+  "model": "gpt-6.1-sol",
   "needsWorkspace": false,
   "hooks": [],
   "keywords": ["chat", "assistant", "general-purpose", "codex", "openai"],
