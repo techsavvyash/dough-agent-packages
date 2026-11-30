@@ -63,6 +63,9 @@ clanker-agent pull pr-reviewer --registry https://api.try-dough.com/registry
 
 - **before-agent → setup-workspace**: clones the repo, checks out the PR head,
   and posts the `🔄 reviewing…` sticky status comment.
+- **before-agent → provision-from-config**: reads the PR head's `.dough/config.yaml`
+  and provisions its toolchain, services and setup steps, so the review can run
+  the project's tests.
 - **after-agent → post-pr-review**: reads `/tmp/dough/review.json`, posts the
   verdict review (deriving APPROVE / REQUEST_CHANGES from the findings),
   dismisses any prior dough review, and removes the progress comment after an

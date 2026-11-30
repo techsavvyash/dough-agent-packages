@@ -1,6 +1,6 @@
 {
   "id": "pr-reviewer",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "description": "High-signal pull request review with evidence-backed findings and actionable GitHub suggestions.",
   "runtime": "claude",
   "model": null,
@@ -8,6 +8,7 @@
   "workspaceMode": "pr-head",
   "hooks": [
     { "event": "before-agent", "kind": "setup-workspace" },
+    { "event": "before-agent", "kind": "provision-from-config" },
     { "event": "after-agent", "kind": "post-pr-review" },
     { "event": "on-operator-message", "kind": "steer-receive" },
     { "event": "on-turn-completed", "kind": "steer-continuation" }

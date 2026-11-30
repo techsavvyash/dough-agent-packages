@@ -45,7 +45,8 @@ clanker-agent pull coder-codex --registry https://api.try-dough.com/registry
 - **before-agent → provision-from-config**: reads `.dough/config.yaml` and
   provisions the runnable environment (toolchain, services, egress).
 - **after-agent → open-pull-request**: stages the edits, commits, pushes the
-  branch, and opens the PR using the agent's summary as the body.
+  branch, and opens the PR with the description the agent wrote to
+  `$DOUGH_PR_BODY_FILE` (or its summary, if it wrote none).
 - **on-operator-message → steer-receive** and **on-turn-completed →
   steer-continuation**: allow live steering of an in-flight run.
 
