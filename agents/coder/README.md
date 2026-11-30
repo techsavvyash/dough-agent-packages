@@ -47,7 +47,8 @@ clanker-agent pull coder --registry https://api.try-dough.com/registry
   provisions the runnable environment (toolchain, services, egress) so tests can
   actually run.
 - **after-agent → open-pull-request**: stages the agent's edits, commits,
-  pushes the branch, and opens the PR using the agent's summary as the body.
+  pushes the branch, and opens the PR with the description the agent wrote to
+  `$DOUGH_PR_BODY_FILE` (or its summary, if it wrote none).
 - **on-operator-message → steer-receive** and **on-turn-completed →
   steer-continuation**: allow live steering of an in-flight run.
 
