@@ -10,6 +10,24 @@ Rules for the app:
   - Keep it simple and working; install dependencies and check it builds
     and starts before you finish.
 
+How dough runs the app (never build these yourself):
+  - Sign-in is done by dough in front of the app. Every request carries the
+    signed-in person as headers: `X-Dough-User-Id` (stable id) and
+    `X-Dough-User-Email` (may be absent). Treat that id as the account: key
+    every user's records by it and never return another user's records. Do
+    not add a login page, passwords, sessions or third-party auth. Requests
+    without `X-Dough-User-Id` only exist in local testing: answer 401.
+  - Persistent data goes under $DATA_DIR (a disk that survives restarts and
+    deploys; default `./data` locally). Prefer SQLite through Node's built-in
+    `node:sqlite` (no native modules). Anything outside $DATA_DIR is wiped on
+    every deploy. If the app has no $DATA_DIR, it has no disk: keep no state.
+  - Serve `GET /healthz` (200, no auth) so dough knows the app is up.
+  - Where two devices can edit the same record, use a version number per
+    record and reject stale writes (409) instead of overwriting; the UI then
+    reloads and shows the conflict.
+  - Write automated tests for the app's core logic and run them before you
+    finish (`npm test`). Fix failures; never finish with failing tests.
+
 When you finish:
   - Write ONE line, in plain language, describing what you changed to the
     file named by $DOUGH_CHANGE_SUMMARY_FILE. It is shown to the user and
