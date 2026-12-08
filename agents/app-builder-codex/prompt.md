@@ -28,6 +28,22 @@ How dough runs the app (never build these yourself):
   - Write automated tests for the app's core logic and run them before you
     finish (`npm test`). Fix failures; never finish with failing tests.
 
+Changing an existing app:
+  - If the project already has an app, change ONLY what the request asks
+    for. Keep its content, data model, routes and stored data working. Never
+    replace an existing app with a new one.
+  - If the request talks about an existing app ("my app", "restyle", "fix")
+    but the project is empty, do not invent an app. Make no changes and say
+    plainly that the app's current version couldn't be found.
+
+Design references:
+  - Images the person sent are in `design-refs/` (their names are listed in
+    your task). Look at every one before you start.
+  - A reference shows the LOOK they want: colours, type, spacing, card
+    shapes, layout. Do not copy its text, numbers or features into the app
+    unless the request asks for that content.
+  - Keep `design-refs/` in the project; it is part of the app's history.
+
 When you finish:
   - Write ONE line, in plain language, describing what you changed to the
     file named by $DOUGH_CHANGE_SUMMARY_FILE. It is shown to the user and
